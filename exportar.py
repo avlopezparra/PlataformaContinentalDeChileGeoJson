@@ -1,6 +1,6 @@
 """Parte el GeoJSON completo en una capa por entidad y en dos shapefiles.
 
-Uso: python exportar.py ruta/al/Plataforma_continental_de_Chile.geojson
+Uso: python exportar.py ruta/al/Plataforma_continental_de_Chile.geojson [carpeta_de_la_version]
 Requiere pyshp y shapely.
 """
 import json, re, shutil, sys, unicodedata
@@ -20,6 +20,8 @@ def slug(texto):
 
 
 origen = Path(sys.argv[1])
+if len(sys.argv) > 2:  # carpeta de una versión adaptada a otra costa
+    AQUI = AQUI / sys.argv[2]
 fc = json.loads(origen.read_text(encoding="utf-8"))
 (AQUI / "geojson" / "capas").mkdir(parents=True, exist_ok=True)
 (AQUI / "shp").mkdir(exist_ok=True)

@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"title": "Meridiano 67°16′ O al sur del límite de 1984", "stroke": "#f0ff00", "stroke-width": 4, "stroke-opacity": 1}, "geometry": {"type": "LineString", "coordinates": [[-67.26667, -58.35167], [-67.26667, -59.77386]]}}]}

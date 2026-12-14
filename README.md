@@ -12,6 +12,21 @@ Espacios marítimos de Chile en GeoJSON y shapefile: mar territorial, zona conti
 | `shp/plataforma_limites.*` | Shapefile con las 5 líneas de límite. |
 | `commons/Plataforma_continental_de_Chile.map.json` | Versión simplificada para [Data:Plataforma continental de Chile.map](https://commons.wikimedia.org/wiki/Data:Plataforma_continental_de_Chile.map) de Wikimedia Commons, que admite hasta 2048 KB. Sus áreas están partidas en polígonos sueltos y su borde se aparta hasta 0,22° del detallado. |
 
+## Versiones según la línea de costa
+
+Los archivos de la raíz calzan con la costa de `Data:Chile.map`. Cada carpeta siguiente trae las mismas 16 entidades, con su propio `geojson/` (completo y por capas) y `shp/`, recortadas a otra costa:
+
+| Carpeta | Costa |
+| --- | --- |
+| `natural_earth_6/` | Natural Earth 6.0 preliminar (capas `Land` y `Small-Islands`, que vienen en una sola escala). |
+| `natural_earth_5_10m/` | Natural Earth 5 a 1:10.000.000 (`ne_10m_land` y `ne_10m_minor_islands` del repositorio [nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector)). |
+| `natural_earth_5_50m/` | Natural Earth 5 a 1:50.000.000 (`ne_50m_land`). |
+| `natural_earth_5_110m/` | Natural Earth 5 a 1:110.000.000 (`ne_110m_land`). |
+
+En todas cambia solo el borde hacia tierra; los límites exteriores y los internacionales son los mismos. Donde la costa nueva tiene tierra, el mar se recorta; donde no la tiene y la de `Data:Chile.map` sí, esa franja se suma al mar territorial. Por eso el ancho del mar territorial y de la zona contigua no se volvió a medir desde cada costa: en las escalas 1:50 M y 1:110 M, que omiten islas y canales, el mar territorial ocupa también ese espacio.
+
+En la Antártica las barreras de hielo no se cuentan como tierra, salvo a 1:110 M, donde Natural Earth no las separa.
+
 Campos de los shapefiles: `titulo`, `descrip`, `relleno` y `borde` (colores sugeridos, en hexadecimal). En los GeoJSON las mismas propiedades siguen la convención simplestyle (`title`, `description`, `fill`, `stroke`).
 
 ## Entidades
@@ -55,3 +70,5 @@ Las geometrías son una representación cartográfica y no tienen valor oficial.
 ```
 python exportar.py geojson/Plataforma_continental_de_Chile.geojson
 ```
+
+`adaptar_costa.py` produce las versiones por línea de costa a partir del GeoJSON completo y de las capas de tierra de Natural Earth, y comprueba que no quede mar sobre la tierra nueva, solapes ni rendijas. Se incluye como referencia del método: sus rutas apuntan a la carpeta de trabajo original. Cada resultado se exporta con `python exportar.py <geojson> <carpeta>`.
