@@ -42,16 +42,16 @@ Campos de los shapefiles: `titulo`, `descrip`, `relleno` y `borde` (colores suge
 7. Plataforma Continental Extendida Juan Fernández
 8. Límite Exterior de la Plataforma Continental reclamado por Chile en la Antártica (Plataforma Continental Extendida)
 9. Límite Exterior de la Plataforma Continental de Chile (Plataforma Continental Extendida)
-15. Mar territorial (12 millas)
-16. Zona contigua (24 millas)
+10. Mar territorial (12 millas)
+11. Zona contigua (24 millas)
 
-Líneas:
+Líneas (van al final para que se dibujen encima de las áreas):
 
-10. Límite marítimo entre Chile y Perú (2014)
-11. Límite de 1984 en el mar abierto
-12. Meridiano 67°16′ O al sur del límite de 1984
-13. Límite oriental del Estrecho de Magallanes
-14. Territorio Chileno Antártico (límite)
+12. Límite marítimo entre Chile y Perú (2014)
+13. Límite de 1984 en el mar abierto
+14. Meridiano 67°16′ O al sur del límite de 1984
+15. Límite oriental del Estrecho de Magallanes
+16. Territorio Chileno Antártico (límite)
 
 La zona económica exclusiva (entidades 1 a 4) empieza a las 24 millas: el mar territorial y la zona contigua son áreas aparte y no se superponen con ella.
 
